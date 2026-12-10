@@ -4,7 +4,21 @@
   "description": "Um aplicativo com múltiplas opções com sua criatividade de sorteio",
   "dependencies": {
 
-    "@capacitor/core": "^5.7.0"
+    "discord.js": "^14.11.0",
+
+    "@capacitor/core": "^5.7.0",
+    "@capacitor/android": "^5.7.0",
+    "@capacitor/camera": "^5.0.9",
+    "@capacitor/filesystem": "^5.2.1",
+    "@capacitor/share": "^5.0.7",
+    "@capacitor/preferences": "^5.0.7",
+    "@capacitor/app": "^5.0.7",
+    "@capacitor/local-notifications": "^5.0.7",
+    "@capacitor/status-bar": "^5.0.7",
+    "@capacitor/splash-screen": "^5.0.7",
+    "@capacitor/haptics": "^5.0.7",
+    "@aparajita/capacitor-biometric-auth": "^5.0.0"
+  
 
   },
   "devDependencies": {
