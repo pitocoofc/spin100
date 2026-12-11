@@ -30,8 +30,8 @@ jobs:
         run: |
           mkdir -p assets
 
-          if [ -f "icon.png" ]; then
-            cp icon.png assets/icon.png
+          if [ -f "IMG-20261210-WA0027.jpg" ]; then
+            cp IMG-20261210-WA0027.jpg assets/IMG-20261210-WA0027.jpg
             echo "✓ icon.png copiado para assets/"
           else
             echo "✗ icon.png não encontrado na raiz"
