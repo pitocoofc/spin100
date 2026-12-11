@@ -31,10 +31,17 @@ jobs:
           mkdir -p assets
 
           if [ -f "IMG-20261210-WA0027.jpg" ]; then
-            cp IMG-20261210-WA0027.jpg assets/IMG-20261210-WA0027.jpg
-            echo "✓ icon.png copiado para assets/"
+            # capacitor-assets exige PNG com nomes específicos
+            # Converte JPG -> PNG usando ImageMagick (já vem no ubuntu-latest)
+            convert IMG-20261210-WA0027.jpg assets/icon.png
+            convert IMG-20261210-WA0027.jpg assets/icon-foreground.png
+            convert IMG-20261210-WA0027.jpg assets/icon-background.png
+            convert IMG-20261210-WA0027.jpg assets/splash.png
+            convert IMG-20261210-WA0027.jpg assets/splash-dark.png
+            echo "✓ IMG-20261210-WA0027.jpg convertido para assets/*.png"
+            ls -la assets/
           else
-            echo "✗ icon.png não encontrado na raiz"
+            echo "✗ IMG-20261210-WA0027.jpg não encontrado na raiz"
             exit 1
           fi
 
@@ -50,7 +57,7 @@ jobs:
         run: |
           echo "=== Gerando assets ==="
 
-          npx capacitor-assets generate
+          npx capacitor-assets generate --android
 
           echo ""
           echo "=== Arquivos gerados ==="
