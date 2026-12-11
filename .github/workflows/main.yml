@@ -31,14 +31,20 @@ jobs:
           mkdir -p assets
 
           if [ -f "IMG-20261210-WA0027.jpg" ]; then
-            # capacitor-assets exige PNG com nomes específicos
-            # Converte JPG -> PNG usando ImageMagick (já vem no ubuntu-latest)
-            convert IMG-20261210-WA0027.jpg assets/icon.png
-            convert IMG-20261210-WA0027.jpg assets/icon-foreground.png
-            convert IMG-20261210-WA0027.jpg assets/icon-background.png
-            convert IMG-20261210-WA0027.jpg assets/splash.png
-            convert IMG-20261210-WA0027.jpg assets/splash-dark.png
-            echo "✓ IMG-20261210-WA0027.jpg convertido para assets/*.png"
+            echo "✓ IMG-20261210-WA0027.jpg encontrado"
+
+            # ffmpeg já vem instalado no ubuntu-latest
+            # Gera PNG 1024x1024 RGBA a partir do JPG
+            ffmpeg -y -i IMG-20261210-WA0027.jpg \
+              -vf "scale=1024:1024:force_original_aspect_ratio=decrease,pad=1024:1024:(ow-iw)/2:(oh-ih)/2:color=black@0" \
+              -frames:v 1 assets/icon.png
+
+            cp assets/icon.png assets/icon-foreground.png
+            cp assets/icon.png assets/icon-background.png
+            cp assets/icon.png assets/splash.png
+            cp assets/icon.png assets/splash-dark.png
+
+            echo "✓ Assets gerados:"
             ls -la assets/
           else
             echo "✗ IMG-20261210-WA0027.jpg não encontrado na raiz"
